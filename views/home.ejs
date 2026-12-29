@@ -1,0 +1,49 @@
+<%- include('partials/head', { title: 'Головна' }) %>
+<div class="home-hero">
+    <h1>Інтернет-магазин <span class="accent">настільних ігор</span></h1>
+</div>
+<div class="row mb-3">
+    <div class="col-6 col-md-3 mb-3"><div class="stat-card"><div class="stat-number"><%= counts.unpaid %></div><div class="stat-label">очікують оплати</div></div></div>
+    <div class="col-6 col-md-3 mb-3"><div class="stat-card"><div class="stat-number"><%= counts.to_ship %></div><div class="stat-label">оплачені, чекають відправлення</div></div></div>
+    <div class="col-6 col-md-3 mb-3"><div class="stat-card"><div class="stat-number"><%= counts.low_stock %></div><div class="stat-label">ігор закінчується (до 5 шт.)</div></div></div>
+    <div class="col-6 col-md-3 mb-3"><div class="stat-card"><div class="stat-number"><%= counts.orders %></div><div class="stat-label">замовлень усього</div></div></div>
+</div>
+<div class="row">
+    <div class="col-6 col-md-3 mb-3">
+        <a href="/games" class="text-decoration-none">
+            <div class="card menu-card"><div class="card-body text-center">
+                <div class="menu-icon">🎲</div>
+                <h5 class="card-title mt-2">Ігри</h5>
+                <p class="card-text text-muted mb-0"><%= counts.games %> у каталозі</p>
+            </div></div>
+        </a>
+    </div>
+    <div class="col-6 col-md-3 mb-3">
+        <a href="/orders" class="text-decoration-none">
+            <div class="card menu-card"><div class="card-body text-center">
+                <div class="menu-icon">📦</div>
+                <h5 class="card-title mt-2">Замовлення</h5>
+                <p class="card-text text-muted mb-0"><%= counts.orders %> замовлень</p>
+            </div></div>
+        </a>
+    </div>
+    <div class="col-6 col-md-3 mb-3">
+        <a href="/customers" class="text-decoration-none">
+            <div class="card menu-card"><div class="card-body text-center">
+                <div class="menu-icon">👤</div>
+                <h5 class="card-title mt-2">Клієнти</h5>
+                <p class="card-text text-muted mb-0"><%= counts.customers %> клієнтів</p>
+            </div></div>
+        </a>
+    </div>
+    <div class="col-6 col-md-3 mb-3">
+        <a href="/publishers" class="text-decoration-none">
+            <div class="card menu-card"><div class="card-body text-center">
+                <div class="menu-icon">🏢</div>
+                <h5 class="card-title mt-2">Видавці</h5>
+                <p class="card-text text-muted mb-0"><%= counts.publishers %> видавців</p>
+            </div></div>
+        </a>
+    </div>
+</div>
+<%- include('partials/foot') %>

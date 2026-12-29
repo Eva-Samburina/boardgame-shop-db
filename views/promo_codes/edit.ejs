@@ -1,0 +1,20 @@
+<%- include('../partials/head', { title: 'Редагування промокоду' }) %>
+<h2 class="mb-3">Редагування промокоду</h2>
+<form data-id="<%= row.promo_code_id %>" onsubmit="updatePromoCode(this); return false;" class="col-md-6">
+    <div class="mb-3">
+        <label class="form-label" for="promo_text">Текст промокоду</label>
+        <input class="form-control" type="text" id="promo_text" maxlength="40" value="<%= row.promo_text %>" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label" for="discount_percent">Знижка, %</label>
+        <input class="form-control" type="number" id="discount_percent" min="0" max="100" step="0.1" value="<%= row.discount_percent %>" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label" for="valid_until">Діє до</label>
+        <input class="form-control" type="date" id="valid_until" value="<%= row.valid_until === null ? '' : row.valid_until %>">
+    </div>
+    <button type="submit" class="btn btn-success">Зберегти зміни</button>
+    <a href="/promo_codes" class="btn btn-secondary">Скасувати</a>
+</form>
+<script src="/js/promo_codes.js"></script>
+<%- include('../partials/foot') %>

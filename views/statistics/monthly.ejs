@@ -1,0 +1,24 @@
+<%- include('../partials/head', { title: 'Динаміка замовлень' }) %>
+<h2 class="mb-3">Динаміка замовлень за місяцями</h2>
+<%- include('../partials/period_form') %>
+<table class="table table-striped table-bordered table-sm">
+    <thead class="table-dark">
+        <tr><th>Місяць</th><th>Кількість замовлень</th><th style="width: 30%;">Частка від найактивнішого місяця</th><th>Загальна сума «До сплати», грн</th><th>Середній чек, грн</th></tr>
+    </thead>
+    <tbody>
+    <% months.forEach(function (row) { %>
+        <tr>
+            <td><%= row.month_text %></td>
+            <td><%= row.orders_count %></td>
+            <td>
+                <div class="progress">
+                    <div class="progress-bar" style="width: <%= Math.round(100 * row.orders_count / maxCount) %>%;"><%= Math.round(100 * row.orders_count / maxCount) %>%</div>
+                </div>
+            </td>
+            <td><%= row.total_sum %></td>
+            <td><%= row.average_check %></td>
+        </tr>
+    <% }) %>
+    </tbody>
+</table>
+<%- include('../partials/foot') %>

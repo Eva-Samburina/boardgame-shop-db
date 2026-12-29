@@ -1,0 +1,12 @@
+<%- include('../partials/head', { title: 'Редагування видавця' }) %>
+<h2 class="mb-3">Редагування видавця</h2>
+<form data-id="<%= row.publisher_id %>" onsubmit="updatePublisher(this); return false;" class="col-md-6">
+    <div class="mb-3">
+        <label class="form-label" for="name">Назва</label>
+        <input class="form-control" type="text" id="name" maxlength="100" value="<%= row.name %>" required>
+    </div>
+    <button type="submit" class="btn btn-success">Зберегти зміни</button>
+    <a href="/publishers" class="btn btn-secondary">Скасувати</a>
+</form>
+<script src="/js/publishers.js"></script>
+<%- include('../partials/foot') %>

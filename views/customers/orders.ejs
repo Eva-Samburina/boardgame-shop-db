@@ -1,0 +1,27 @@
+<%- include('../partials/head', { title: 'Замовлення клієнта' }) %>
+<h2 class="mb-3">Замовлення клієнта: <%= customer.last_name %> <%= customer.first_name %></h2>
+<% if (orders.length === 0) { %>
+    <div class="alert alert-info">У цього клієнта ще немає замовлень.</div>
+<% } else { %>
+<table class="table table-striped table-bordered">
+    <thead class="table-dark">
+        <tr><th>Дата</th><th>Статус</th><th>Знижка рівня, %</th><th>Знижка промокоду, %</th><th>Доставка, грн</th><th>Відправлено</th><th>Отримано</th><th>Спосіб доставки</th></tr>
+    </thead>
+    <tbody>
+    <% orders.forEach(function (order) { %>
+        <tr>
+            <td><%= order.order_date_text %></td>
+            <td><%= order.order_status %></td>
+            <td><%= order.level_percent %></td>
+            <td><%= order.promo_percent %></td>
+            <td><%= order.delivery_total %></td>
+            <td><%= order.shipped_text === null ? '–' : order.shipped_text %></td>
+            <td><%= order.received_text === null ? '–' : order.received_text %></td>
+            <td><%= order.delivery_name %></td>
+        </tr>
+    <% }) %>
+    </tbody>
+</table>
+<% } %>
+<a href="/customers" class="btn btn-secondary">До клієнтів</a>
+<%- include('../partials/foot') %>

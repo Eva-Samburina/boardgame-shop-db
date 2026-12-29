@@ -1,0 +1,115 @@
+<%- include('../partials/head', { title: 'Ігри', wide: true }) %>
+<h2 class="mb-3">Ігри</h2>
+<form method="get" action="/games" class="card card-body mb-3">
+    <input type="hidden" name="sort" value="<%= sort %>">
+    <input type="hidden" name="dir" value="<%= dir %>">
+    <div class="row g-2 mb-3">
+        <div class="col-md-6">
+            <label class="form-label" for="search">Пошук за назвою (повною або частковою) чи артикулом</label>
+            <input class="form-control" type="text" id="search" name="search" autocomplete="off" value="<%= filter.search %>" placeholder="Наприклад: кол або GG-1002">
+        </div>
+        <div class="col-md-2 d-flex align-items-end">
+            <button type="submit" class="btn btn-primary w-100">Знайти</button>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 mb-2">
+            <div class="fw-bold">Видавець</div>
+            <% publishers.forEach(function (publisher) { %>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="publisher" value="<%= publisher.publisher_id %>" id="publisher-<%= publisher.publisher_id %>" <%= filter.publishers.includes(String(publisher.publisher_id)) ? 'checked' : '' %>>
+                    <label class="form-check-label" for="publisher-<%= publisher.publisher_id %>"><%= publisher.name %></label>
+                </div>
+            <% }) %>
+        </div>
+        <div class="col-md-2 mb-2">
+            <div class="fw-bold">Мова</div>
+            <% languages.forEach(function (language, index) { %>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="language" value="<%= language %>" id="language-<%= index %>" <%= filter.languages.includes(language) ? 'checked' : '' %>>
+                    <label class="form-check-label" for="language-<%= index %>"><%= language %></label>
+                </div>
+            <% }) %>
+            <div class="fw-bold mt-2">Мінімальний вік</div>
+            <% ages.forEach(function (age) { %>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="checkbox" name="age" value="<%= age.min_age %>" id="age-<%= age.min_age %>" <%= filter.ages.includes(String(age.min_age)) ? 'checked' : '' %>>
+                    <label class="form-check-label" for="age-<%= age.min_age %>"><%= age.min_age %>+</label>
+                </div>
+            <% }) %>
+        </div>
+        <div class="col-md-3 mb-2">
+            <label class="form-label fw-bold" for="section">Основний розділ</label>
+            <select class="form-select mb-2" id="section" name="section">
+                <option value="">– усі розділи –</option>
+                <% sections.forEach(function (section) { %>
+                    <option value="<%= section %>" <%= filter.section === section ? 'selected' : '' %>><%= section %></option>
+                <% }) %>
+            </select>
+            <label class="form-label fw-bold" for="players">Кількість гравців</label>
+            <input class="form-control" type="number" min="1" id="players" name="players" value="<%= filter.players %>" placeholder="Скільки гравців">
+        </div>
+        <div class="col-md-4 mb-2">
+            <div class="fw-bold">Ціна, грн</div>
+            <div class="input-group mb-2">
+                <input class="form-control" type="number" min="0" step="0.01" name="price_from" value="<%= filter.priceFrom %>" placeholder="від">
+                <input class="form-control" type="number" min="0" step="0.01" name="price_to" value="<%= filter.priceTo %>" placeholder="до">
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="in_stock" value="1" id="in_stock" <%= filter.inStock ? 'checked' : '' %>>
+                <label class="form-check-label" for="in_stock">Лише наявні на складі</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="no_orders" value="1" id="no_orders" <%= filter.noOrders ? 'checked' : '' %>>
+                <label class="form-check-label" for="no_orders">Лише ігри без замовлень</label>
+            </div>
+        </div>
+    </div>
+    <div>
+        <button type="submit" class="btn btn-primary">Накласти фільтр</button>
+        <a href="/games" class="btn btn-outline-secondary">Зняти фільтр і пошук</a>
+    </div>
+</form>
+<% if (filter.search !== '') { %>
+    <div class="alert alert-info py-2">Збігів за запитом «<%= filter.search %>»: <%= matches %>. Знайдені ігри виділено кольором.</div>
+<% } %>
+<p class="text-muted">Показано ігор: <%= games.length %></p>
+<div class="table-responsive">
+<table class="table table-bordered table-sm">
+    <thead class="table-dark">
+        <tr>
+            <th>№</th>
+            <%- include('../partials/sort_header', { label: 'Назва', key: 'name' }) %>
+            <th>Артикул</th><th>Видавець</th>
+            <%- include('../partials/sort_header', { label: 'Ціна, грн', key: 'price' }) %>
+            <th>Залишок</th><th>Мова</th><th>Гравців</th><th>Вік</th><th>Розділ</th>
+            <%- include('../partials/sort_header', { label: 'Додано', key: 'added' }) %>
+            <th>Дії</th>
+        </tr>
+    </thead>
+    <tbody>
+    <% games.forEach(function (row, index) { %>
+        <tr class="<%= row.is_match ? 'table-warning' : '' %>">
+            <td><%= index + 1 %></td>
+            <td><%= row.name %></td>
+            <td><%= row.article_num %></td>
+            <td><%= row.publisher_name %></td>
+            <td><%= row.price %></td>
+            <td><%= row.stock_quantity %></td>
+            <td><%= row.language %></td>
+            <td><%= row.players %></td>
+            <td><%= row.min_age === null ? '–' : row.min_age + '+' %></td>
+            <td><%= row.main_section %></td>
+            <td><%= row.added_text %></td>
+            <td class="text-nowrap">
+                <a class="btn btn-sm btn-outline-secondary" href="/games/<%= row.game_id %>/edit">Оновити</a>
+                <button type="button" class="btn btn-sm btn-outline-danger" data-id="<%= row.game_id %>" onclick="deleteGame(this)">Видалити</button>
+            </td>
+        </tr>
+    <% }) %>
+    </tbody>
+</table>
+</div>
+<a href="/games/add" class="btn btn-success">Додати гру</a>
+<script src="/js/games.js"></script>
+<%- include('../partials/foot') %>

@@ -1,0 +1,11 @@
+<%- include('../partials/head', { title: 'Новий видавець' }) %>
+<h2 class="mb-3">Додавання видавця</h2>
+<form action="/publishers/add" method="post" class="col-md-6">
+    <div class="mb-3">
+        <label class="form-label" for="name">Назва</label>
+        <input class="form-control" type="text" id="name" name="name" maxlength="100" required>
+    </div>
+    <button type="submit" class="btn btn-success">Зберегти</button>
+    <a href="/publishers" class="btn btn-secondary">Скасувати</a>
+</form>
+<%- include('../partials/foot') %>

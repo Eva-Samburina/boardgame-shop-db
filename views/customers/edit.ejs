@@ -1,0 +1,28 @@
+<%- include('../partials/head', { title: 'Редагування клієнта' }) %>
+<h2 class="mb-3">Редагування клієнта</h2>
+<form data-id="<%= customer.customer_id %>" onsubmit="updateCustomer(this); return false;" class="col-md-6">
+    <div class="mb-3">
+        <label class="form-label" for="last_name">Прізвище</label>
+        <input class="form-control" type="text" id="last_name" maxlength="50" value="<%= customer.last_name %>" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label" for="first_name">Ім’я</label>
+        <input class="form-control" type="text" id="first_name" maxlength="50" value="<%= customer.first_name %>" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label" for="middle_name">По батькові (необов’язково)</label>
+        <input class="form-control" type="text" id="middle_name" maxlength="50" value="<%= customer.middle_name === null ? '' : customer.middle_name %>">
+    </div>
+    <div class="mb-3">
+        <label class="form-label" for="phone">Телефон</label>
+        <input class="form-control" type="text" id="phone" maxlength="20" value="<%= customer.phone %>" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label" for="email">E-mail</label>
+        <input class="form-control" type="email" id="email" maxlength="100" value="<%= customer.email %>" required>
+    </div>
+    <button type="submit" class="btn btn-success">Зберегти зміни</button>
+    <a href="/customers" class="btn btn-secondary">Скасувати</a>
+</form>
+<script src="/js/customers.js"></script>
+<%- include('../partials/foot') %>

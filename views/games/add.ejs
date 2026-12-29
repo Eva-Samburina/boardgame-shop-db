@@ -1,0 +1,67 @@
+<%- include('../partials/head', { title: 'Нова гра' }) %>
+<h2 class="mb-3">Додавання гри</h2>
+<form action="/games/add" method="post" class="col-md-8">
+    <div class="mb-3">
+        <label class="form-label" for="publisher_id">Видавець</label>
+        <select class="form-select" id="publisher_id" name="publisher_id" required>
+            <% lists.publishers.forEach(function (o) { %>
+                <option value="<%= o.value %>"><%= o.label %></option>
+            <% }) %>
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label" for="name">Назва</label>
+        <input class="form-control" type="text" id="name" name="name" maxlength="150" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label" for="article_num">Артикул</label>
+        <input class="form-control" type="text" id="article_num" name="article_num" maxlength="20" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label" for="barcode">Штрихкод (необов’язково)</label>
+        <input class="form-control" type="text" id="barcode" name="barcode" maxlength="20">
+    </div>
+    <div class="mb-3">
+        <label class="form-label" for="price">Ціна, грн</label>
+        <input class="form-control" type="number" id="price" name="price" min="0" step="0.01" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label" for="stock_quantity">Залишок на складі</label>
+        <input class="form-control" type="number" id="stock_quantity" name="stock_quantity" min="0" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label" for="language">Мова</label>
+        <select class="form-select" id="language" name="language" required>
+            <% lists.languages.forEach(function (o) { %>
+                <option value="<%= o %>"><%= o %></option>
+            <% }) %>
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label" for="min_players_num">Мінімум гравців</label>
+        <input class="form-control" type="number" id="min_players_num" name="min_players_num" min="1" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label" for="max_players_num">Максимум гравців</label>
+        <input class="form-control" type="number" id="max_players_num" name="max_players_num" min="1" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label" for="min_age">Мінімальний вік</label>
+        <input class="form-control" type="number" id="min_age" name="min_age" min="0">
+    </div>
+    <div class="mb-3">
+        <label class="form-label" for="main_section">Основний розділ</label>
+        <select class="form-select" id="main_section" name="main_section" required>
+            <% lists.sections.forEach(function (o) { %>
+                <option value="<%= o %>"><%= o %></option>
+            <% }) %>
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label" for="added_date">Дата додавання</label>
+        <input class="form-control" type="date" id="added_date" name="added_date" required>
+    </div>
+    <button type="submit" class="btn btn-success">Зберегти</button>
+    <a href="/games" class="btn btn-secondary">Скасувати</a>
+</form>
+<%- include('../partials/foot') %>

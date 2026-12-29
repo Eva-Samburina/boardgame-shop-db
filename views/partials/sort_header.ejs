@@ -1,0 +1,11 @@
+<%
+const params = new URLSearchParams();
+Object.keys(query).forEach(function (name) {
+    if (name !== 'sort' && name !== 'dir') {
+        [].concat(query[name]).forEach(function (value) { params.append(name, value); });
+    }
+});
+params.set('sort', key);
+params.set('dir', sort === key && dir === 'asc' ? 'desc' : 'asc');
+%>
+<th><a class="text-white text-decoration-none" href="?<%= params.toString() %>"><%= label %><%= sort === key ? (dir === 'asc' ? ' ▲' : ' ▼') : '' %></a></th>

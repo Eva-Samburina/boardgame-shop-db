@@ -1,0 +1,36 @@
+<%- include('../partials/head', { title: 'Способи доставки й оплати' }) %>
+<h2 class="mb-3">Статистика використання способів доставки й оплати</h2>
+<%- include('../partials/period_form') %>
+<h4>Способи доставки</h4>
+<table class="table table-striped table-bordered table-sm mb-4">
+    <thead class="table-dark">
+        <tr><th>Спосіб доставки</th><th>Кількість замовлень</th><th>Загальна сума, грн</th><th>Частка від усіх замовлень, %</th></tr>
+    </thead>
+    <tbody>
+    <% deliveryRows.forEach(function (row) { %>
+        <tr>
+            <td><%= row.name %></td>
+            <td><%= row.orders_count %></td>
+            <td><%= row.total_sum %></td>
+            <td><%= row.share_percent %></td>
+        </tr>
+    <% }) %>
+    </tbody>
+</table>
+<h4>Способи оплати</h4>
+<table class="table table-striped table-bordered table-sm">
+    <thead class="table-dark">
+        <tr><th>Спосіб оплати</th><th>Кількість замовлень</th><th>Загальна сума, грн</th><th>Частка від усіх замовлень, %</th></tr>
+    </thead>
+    <tbody>
+    <% paymentRows.forEach(function (row) { %>
+        <tr>
+            <td><%= row.name %></td>
+            <td><%= row.orders_count %></td>
+            <td><%= row.total_sum %></td>
+            <td><%= row.share_percent %></td>
+        </tr>
+    <% }) %>
+    </tbody>
+</table>
+<%- include('../partials/foot') %>

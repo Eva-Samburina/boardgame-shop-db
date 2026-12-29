@@ -1,0 +1,117 @@
+<%- include('../partials/head', { title: 'Замовлення', wide: true }) %>
+<h2 class="mb-3">Замовлення</h2>
+<form method="get" action="/orders" class="card card-body mb-3">
+    <input type="hidden" name="sort" value="<%= sort %>">
+    <input type="hidden" name="dir" value="<%= dir %>">
+    <div class="row">
+        <div class="col-md-2 mb-2">
+            <div class="fw-bold">Статус</div>
+            <% statuses.forEach(function (status, index) { %>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="status" value="<%= status %>" id="status-<%= index %>" <%= filter.statuses.includes(status) ? 'checked' : '' %>>
+                    <label class="form-check-label" for="status-<%= index %>"><%= status %></label>
+                </div>
+            <% }) %>
+        </div>
+        <div class="col-md-3 mb-2">
+            <div class="fw-bold">Спосіб доставки</div>
+            <% deliveryMethods.forEach(function (method) { %>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="delivery" value="<%= method.delivery_method_id %>" id="delivery-<%= method.delivery_method_id %>" <%= filter.deliveries.includes(String(method.delivery_method_id)) ? 'checked' : '' %>>
+                    <label class="form-check-label" for="delivery-<%= method.delivery_method_id %>"><%= method.name %></label>
+                </div>
+            <% }) %>
+        </div>
+        <div class="col-md-3 mb-2">
+            <div class="fw-bold">Спосіб оплати</div>
+            <% paymentMethods.forEach(function (method) { %>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="payment" value="<%= method.payment_method_id %>" id="payment-<%= method.payment_method_id %>" <%= filter.payments.includes(String(method.payment_method_id)) ? 'checked' : '' %>>
+                    <label class="form-check-label" for="payment-<%= method.payment_method_id %>"><%= method.name %></label>
+                </div>
+            <% }) %>
+        </div>
+        <div class="col-md-4 mb-2">
+            <div class="fw-bold">Дата замовлення</div>
+            <div class="input-group mb-2">
+                <input class="form-control" type="date" name="date_from" value="<%= filter.dateFrom %>">
+                <input class="form-control" type="date" name="date_to" value="<%= filter.dateTo %>">
+            </div>
+            <div class="fw-bold">Сума до сплати, грн</div>
+            <div class="input-group">
+                <input class="form-control" type="number" min="0" step="0.01" name="total_from" value="<%= filter.totalFrom %>" placeholder="від">
+                <input class="form-control" type="number" min="0" step="0.01" name="total_to" value="<%= filter.totalTo %>" placeholder="до">
+            </div>
+        </div>
+    </div>
+    <div>
+        <button type="submit" class="btn btn-primary">Накласти фільтр</button>
+        <a href="/orders" class="btn btn-outline-secondary">Зняти фільтр</a>
+    </div>
+</form>
+<p class="text-muted">Показано замовлень: <%= orders.length %></p>
+<div class="table-responsive">
+<table class="table table-striped table-bordered table-sm">
+    <thead class="table-dark">
+        <tr><th>№</th>
+            <%- include('../partials/sort_header', { label: 'Дата', key: 'date' }) %>
+            <th>Статус</th>
+            <%- include('../partials/sort_header', { label: 'Одержувач', key: 'recipient' }) %><th>Місто</th><th>Доставка</th><th>Оплата</th>
+            <th>Сума позицій, грн</th><th>Знижка, %</th>
+            <%- include('../partials/sort_header', { label: 'До сплати, грн', key: 'total' }) %><th>Оплачено</th><th>Відправлено</th>
+            <th>Отримано</th><th>Строк</th><th>Клієнт</th><th>Дії</th></tr>
+    </thead>
+    <tbody>
+    <% orders.forEach(function (row) { %>
+        <tr>
+            <td><%= row.customer_order_id %></td>
+            <td><%= row.order_date_text %></td>
+            <td><span class="status-badge status-<%= {'Оформлене': 'new', 'Відправлене': 'shipped', 'Отримане': 'received', 'Скасоване': 'cancelled', 'Повернене': 'returned'}[row.order_status] %>"><%= row.order_status %></span></td>
+            <td><%= row.recipient %></td>
+            <td><%= row.delivery_city %></td>
+            <td><%= row.delivery_name %></td>
+            <td><%= row.payment_name %></td>
+            <td><%= row.items_total %></td>
+            <td><%= row.discount_percent %></td>
+            <td><%= row.total_to_pay %></td>
+            <td><%= row.paid_text === null ? '–' : row.paid_text %></td>
+            <td><%= row.shipped_text === null ? '–' : row.shipped_text %></td>
+            <td><%= row.received_text === null ? '–' : row.received_text %></td>
+            <td><%
+                if (row.order_status === 'Оформлене' && !row.is_paid) { %>скасування через <%= Math.max(row.days_to_cancel, 0) %> дн.<% }
+                else if (row.order_status === 'Оформлене') { %>очікує відправлення<% }
+                else if (row.order_status === 'Відправлене') { %>повернеться відправнику через <%= Math.max(row.days_to_pickup, 0) %> дн.<% }
+                else if (row.order_status === 'Отримане') { %><%= row.days_to_return >= 0 ? 'повернення можливе ще ' + row.days_to_return + ' дн.' : 'термін повернення минув' %><% }
+                else { %>–<% } %></td>
+            <td><%= row.customer_name === null ? '– (швидке замовлення)' : row.customer_name %></td>
+            <td><div class="actions-cell">
+                <a class="btn btn-sm btn-outline-primary" href="/orders/<%= row.customer_order_id %>/items">Позиції</a>
+                <a class="btn btn-sm btn-outline-dark" href="/orders/<%= row.customer_order_id %>/receipt" target="_blank">Чек (PDF)</a>
+                <% if (row.order_status === 'Оформлене' && !row.is_paid) { %>
+                    <button type="button" class="btn btn-sm btn-success" data-id="<%= row.customer_order_id %>" data-action="pay" onclick="changeOrderStatus(this)">Оплатити</button>
+                <% } %>
+                <% if (row.order_status === 'Оформлене' && row.is_paid) { %>
+                    <button type="button" class="btn btn-sm btn-success" data-id="<%= row.customer_order_id %>" data-action="ship" onclick="changeOrderStatus(this)">Відправити</button>
+                <% } %>
+                <% if (row.order_status === 'Відправлене') { %>
+                    <button type="button" class="btn btn-sm btn-success" data-id="<%= row.customer_order_id %>" data-action="receive" onclick="changeOrderStatus(this)">Отримано</button>
+                <% } %>
+                <% if (row.order_status === 'Отримане' && row.days_to_return >= 0) { %>
+                    <button type="button" class="btn btn-sm btn-outline-warning" data-id="<%= row.customer_order_id %>" data-action="return" onclick="changeOrderStatus(this)">Повернути</button>
+                <% } %>
+                <% if (row.order_status === 'Оформлене') { %>
+                    <button type="button" class="btn btn-sm btn-outline-warning" data-id="<%= row.customer_order_id %>" data-action="cancel" onclick="changeOrderStatus(this)">Скасувати</button>
+                    <a class="btn btn-sm btn-outline-secondary" href="/orders/<%= row.customer_order_id %>/edit">Оновити</a>
+                <% } %>
+                <% if (row.order_status === 'Скасоване') { %>
+                    <button type="button" class="btn btn-sm btn-outline-danger" data-id="<%= row.customer_order_id %>" onclick="deleteOrder(this)">Видалити</button>
+                <% } %>
+            </div></td>
+        </tr>
+    <% }) %>
+    </tbody>
+</table>
+</div>
+<a href="/orders/add" class="btn btn-success">Оформити замовлення</a>
+<script src="/js/orders.js"></script>
+<%- include('../partials/foot') %>

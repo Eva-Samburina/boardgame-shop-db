@@ -1,0 +1,47 @@
+<%- include('../partials/head', { title: 'Клієнти' }) %>
+<h2 class="mb-3">Клієнти</h2>
+<form method="get" action="/customers" class="card card-body mb-3">
+    <input type="hidden" name="sort" value="<%= sort %>">
+    <input type="hidden" name="dir" value="<%= dir %>">
+    <div class="row g-2">
+        <div class="col-md-6">
+            <label class="form-label" for="search">Пошук за прізвищем (повним або частковим) чи номером телефону</label>
+            <input class="form-control" type="text" id="search" name="search" autocomplete="off" value="<%= search %>" placeholder="Наприклад: ков або +38050">
+        </div>
+        <div class="col-md-6 d-flex align-items-end">
+            <button type="submit" class="btn btn-primary me-2">Знайти</button>
+            <a href="/customers" class="btn btn-outline-secondary">Скинути пошук</a>
+        </div>
+    </div>
+</form>
+<% if (search !== '') { %>
+    <div class="alert alert-info py-2">Збігів за запитом «<%= search %>»: <%= matches %>. Знайдених клієнтів виділено кольором.</div>
+<% } %>
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr><th>№</th>
+            <%- include('../partials/sort_header', { label: 'Прізвище', key: 'last_name' }) %>
+            <%- include('../partials/sort_header', { label: 'Ім’я', key: 'first_name' }) %>
+            <th>По батькові</th><th>Телефон</th><th>E-mail</th><th>Замовлення</th><th>Дії</th></tr>
+    </thead>
+    <tbody>
+    <% customers.forEach(function (customer, index) { %>
+        <tr class="<%= customer.is_match ? 'table-warning' : '' %>">
+            <td><%= index + 1 %></td>
+            <td><%= customer.last_name %></td>
+            <td><%= customer.first_name %></td>
+            <td><%= customer.middle_name === null ? '–' : customer.middle_name %></td>
+            <td><%= customer.phone %></td>
+            <td><%= customer.email %></td>
+            <td><a class="btn btn-sm btn-outline-primary" href="/customers/<%= customer.customer_id %>/orders">Замовлення клієнта</a></td>
+            <td>
+                <a class="btn btn-sm btn-outline-secondary" href="/customers/<%= customer.customer_id %>/edit">Оновити</a>
+                <button type="button" class="btn btn-sm btn-outline-danger" data-id="<%= customer.customer_id %>" onclick="deleteCustomer(this)">Видалити</button>
+            </td>
+        </tr>
+    <% }) %>
+    </tbody>
+</table>
+<a href="/customers/add" class="btn btn-success">Додати клієнта</a>
+<script src="/js/customers.js"></script>
+<%- include('../partials/foot') %>

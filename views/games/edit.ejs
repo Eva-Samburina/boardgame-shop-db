@@ -1,0 +1,68 @@
+<%- include('../partials/head', { title: 'Редагування гри' }) %>
+<h2 class="mb-3">Редагування гри</h2>
+<form data-id="<%= row.game_id %>" onsubmit="updateGame(this); return false;" class="col-md-8">
+    <div class="mb-3">
+        <label class="form-label" for="publisher_id">Видавець</label>
+        <select class="form-select" id="publisher_id" required>
+            <% lists.publishers.forEach(function (o) { %>
+                <option value="<%= o.value %>" <%= String(row.publisher_id) === String(o.value) ? 'selected' : '' %>><%= o.label %></option>
+            <% }) %>
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label" for="name">Назва</label>
+        <input class="form-control" type="text" id="name" maxlength="150" value="<%= row.name %>" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label" for="article_num">Артикул</label>
+        <input class="form-control" type="text" id="article_num" maxlength="20" value="<%= row.article_num %>" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label" for="barcode">Штрихкод (необов’язково)</label>
+        <input class="form-control" type="text" id="barcode" maxlength="20" value="<%= row.barcode === null ? '' : row.barcode %>">
+    </div>
+    <div class="mb-3">
+        <label class="form-label" for="price">Ціна, грн</label>
+        <input class="form-control" type="number" id="price" min="0" step="0.01" value="<%= row.price %>" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label" for="stock_quantity">Залишок на складі</label>
+        <input class="form-control" type="number" id="stock_quantity" min="0" value="<%= row.stock_quantity %>" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label" for="language">Мова</label>
+        <select class="form-select" id="language" required>
+            <% lists.languages.forEach(function (o) { %>
+                <option value="<%= o %>" <%= String(row.language) === String(o) ? 'selected' : '' %>><%= o %></option>
+            <% }) %>
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label" for="min_players_num">Мінімум гравців</label>
+        <input class="form-control" type="number" id="min_players_num" min="1" value="<%= row.min_players_num %>" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label" for="max_players_num">Максимум гравців</label>
+        <input class="form-control" type="number" id="max_players_num" min="1" value="<%= row.max_players_num %>" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label" for="min_age">Мінімальний вік</label>
+        <input class="form-control" type="number" id="min_age" min="0" value="<%= row.min_age === null ? '' : row.min_age %>">
+    </div>
+    <div class="mb-3">
+        <label class="form-label" for="main_section">Основний розділ</label>
+        <select class="form-select" id="main_section" required>
+            <% lists.sections.forEach(function (o) { %>
+                <option value="<%= o %>" <%= String(row.main_section) === String(o) ? 'selected' : '' %>><%= o %></option>
+            <% }) %>
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label" for="added_date">Дата додавання</label>
+        <input class="form-control" type="date" id="added_date" value="<%= row.added_date %>" required>
+    </div>
+    <button type="submit" class="btn btn-success">Зберегти зміни</button>
+    <a href="/games" class="btn btn-secondary">Скасувати</a>
+</form>
+<script src="/js/games.js"></script>
+<%- include('../partials/foot') %>

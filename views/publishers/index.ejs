@@ -1,0 +1,25 @@
+<%- include('../partials/head', { title: 'Видавці' }) %>
+<h2 class="mb-3">Видавці</h2>
+<div class="table-responsive">
+<table class="table table-striped table-bordered table-sm">
+    <thead class="table-dark">
+        <tr><th style="width: 60px">№</th><th>Назва</th><th style="width: 90px">Ігор</th><th class="text-center" style="width: 220px">Дії</th></tr>
+    </thead>
+    <tbody>
+    <% publishers.forEach(function (row, index) { %>
+        <tr>
+            <td><%= index + 1 %></td>
+            <td><%= row.name === null ? '–' : row.name %></td>
+            <td><%= row.games_count === null ? '–' : row.games_count %></td>
+            <td class="text-nowrap text-center">
+                <a class="btn btn-sm btn-outline-secondary" href="/publishers/<%= row.publisher_id %>/edit">Оновити</a>
+                <button type="button" class="btn btn-sm btn-outline-danger" data-id="<%= row.publisher_id %>" onclick="deletePublisher(this)">Видалити</button>
+            </td>
+        </tr>
+    <% }) %>
+    </tbody>
+</table>
+</div>
+<a href="/publishers/add" class="btn btn-success">Додати видавця</a>
+<script src="/js/publishers.js"></script>
+<%- include('../partials/foot') %>

@@ -1,0 +1,16 @@
+<%- include('../partials/head', { title: 'Редагування рівня знижки' }) %>
+<h2 class="mb-3">Редагування рівня знижки</h2>
+<form data-id="<%= row.discount_level_id %>" onsubmit="updateDiscountLevel(this); return false;" class="col-md-6">
+    <div class="mb-3">
+        <label class="form-label" for="threshold_total">Поріг суми замовлень, грн</label>
+        <input class="form-control" type="number" id="threshold_total" min="0" step="0.01" value="<%= row.threshold_total %>" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label" for="discount_percent">Знижка, %</label>
+        <input class="form-control" type="number" id="discount_percent" min="0" max="100" step="0.1" value="<%= row.discount_percent %>" required>
+    </div>
+    <button type="submit" class="btn btn-success">Зберегти зміни</button>
+    <a href="/discount_levels" class="btn btn-secondary">Скасувати</a>
+</form>
+<script src="/js/discount_levels.js"></script>
+<%- include('../partials/foot') %>

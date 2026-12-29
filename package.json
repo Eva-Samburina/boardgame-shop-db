@@ -1,0 +1,21 @@
+{
+  "name": "boardgame-shop-kp",
+  "version": "1.0.0",
+  "description": "ІС «Інтернет-магазин настільних ігор». Оформлення та виконання замовлення (Node.js, Express, EJS, MySQL)",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "dejavu-fonts-ttf": "^2.37.3",
+    "ejs": "^7.0.1",
+    "express": "^5.2.1",
+    "mysql2": "^3.24.5",
+    "pdfkit": "^0.20.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

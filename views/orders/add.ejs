@@ -1,0 +1,115 @@
+<%- include('../partials/head', { title: 'Нове замовлення', wide: true }) %>
+<h2 class="mb-3">Оформлення замовлення</h2>
+<form id="order-form" onsubmit="submitOrder(); return false;">
+    <div class="row">
+        <div class="col-lg-6">
+            <h5>Одержувач</h5>
+            <div class="mb-3">
+                <label class="form-label" for="customer_id">Клієнт (порожньо – швидке замовлення)</label>
+                <select class="form-select" id="customer_id" onchange="fillRecipient()">
+                    <option value="">– без клієнта –</option>
+                    <% customers.forEach(function (customer) { %>
+                        <option value="<%= customer.customer_id %>"
+                                data-last="<%= customer.last_name %>"
+                                data-first="<%= customer.first_name %>"
+                                data-middle="<%= customer.middle_name === null ? '' : customer.middle_name %>"
+                                data-phone="<%= customer.phone %>"
+                                data-email="<%= customer.email %>"><%= customer.last_name %> <%= customer.first_name %></option>
+                    <% }) %>
+                </select>
+            </div>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label class="form-label" for="recipient_last_name">Прізвище</label>
+                    <input class="form-control" type="text" id="recipient_last_name" maxlength="50" required>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label" for="recipient_first_name">Ім’я</label>
+                    <input class="form-control" type="text" id="recipient_first_name" maxlength="50" required>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label" for="recipient_middle_name">По батькові</label>
+                    <input class="form-control" type="text" id="recipient_middle_name" maxlength="50">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label" for="recipient_phone">Телефон</label>
+                    <input class="form-control" type="text" id="recipient_phone" maxlength="20" placeholder="+380501234567" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label" for="recipient_email">E-mail (необов’язково)</label>
+                    <input class="form-control" type="email" id="recipient_email" maxlength="100">
+                </div>
+            </div>
+            <h5>Доставка та оплата</h5>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label" for="delivery_method_id">Спосіб доставки</label>
+                    <select class="form-select" id="delivery_method_id" required>
+                        <% deliveryMethods.forEach(function (method) { %>
+                            <option value="<%= method.delivery_method_id %>"><%= method.name %> (<%= method.cost %> грн<%= method.free_from_total === null ? '' : ', безкоштовно від ' + method.free_from_total + ' грн' %>)</option>
+                        <% }) %>
+                    </select>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label" for="payment_method_id">Спосіб оплати</label>
+                    <select class="form-select" id="payment_method_id" required>
+                        <% paymentMethods.forEach(function (method) { %>
+                            <option value="<%= method.payment_method_id %>"><%= method.name %><%= Number(method.min_order_total) > 0 ? ' (від ' + method.min_order_total + ' грн)' : '' %></option>
+                        <% }) %>
+                    </select>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label" for="delivery_city">Місто</label>
+                    <input class="form-control" type="text" id="delivery_city" maxlength="60" required>
+                </div>
+                <div class="col-md-8 mb-3">
+                    <label class="form-label" for="delivery_addr">Адреса або відділення</label>
+                    <input class="form-control" type="text" id="delivery_addr" maxlength="200" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label" for="promo_text">Промокод (необов’язково)</label>
+                    <input class="form-control" type="text" id="promo_text" maxlength="40">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label" for="comment">Коментар (необов’язково)</label>
+                    <input class="form-control" type="text" id="comment" maxlength="255">
+                </div>
+                <div class="col-12 mb-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="no_call" checked>
+                        <label class="form-check-label" for="no_call">Не дзвонити для підтвердження замовлення</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <h5>Кошик</h5>
+            <table class="table table-sm">
+                <thead><tr><th>Гра</th><th style="width: 110px;">Кількість</th><th></th></tr></thead>
+                <tbody id="items-body"></tbody>
+            </table>
+            <button type="button" class="btn btn-outline-primary btn-sm mb-3" onclick="addItemRow()">Додати гру</button>
+            <div id="calculation" class="card mb-3 d-none">
+                <div class="card-body"></div>
+            </div>
+        </div>
+    </div>
+    <button type="button" class="btn btn-outline-secondary" onclick="calculateOrder()">Розрахувати суму</button>
+    <button type="submit" class="btn btn-success">Оформити замовлення</button>
+    <a href="/orders" class="btn btn-secondary">Скасувати</a>
+</form>
+<template id="item-template">
+    <tr>
+        <td>
+            <select class="form-select form-select-sm item-game">
+                <% games.forEach(function (game) { %>
+                    <option value="<%= game.game_id %>"><%= game.name %> (<%= game.article_num %>, <%= game.price %> грн, залишок <%= game.stock_quantity %>)</option>
+                <% }) %>
+            </select>
+        </td>
+        <td><input class="form-control form-control-sm item-quantity" type="number" min="1" value="1"></td>
+        <td><button type="button" class="btn btn-sm btn-outline-danger" onclick="this.closest('tr').remove()">Прибрати</button></td>
+    </tr>
+</template>
+<script src="/js/orderForm.js"></script>
+<%- include('../partials/foot') %>

@@ -1,0 +1,60 @@
+<%- include('../partials/head', { title: 'Позиції замовлення' }) %>
+<h2 class="mb-3">Позиції замовлення № <%= order.customer_order_id %></h2>
+<p>Дата: <%= order.order_date_text %>. Одержувач: <%= order.recipient %>. Статус: <%= order.order_status %>.</p>
+<table class="table table-striped table-bordered table-sm">
+    <thead class="table-dark">
+        <tr><th>№</th><th>Гра</th><th>Артикул</th><th>Кількість</th><th>Ціна продажу, грн</th><th>Сума, грн</th><th>Дії</th></tr>
+    </thead>
+    <tbody>
+    <% items.forEach(function (item, index) { %>
+        <tr>
+            <td><%= index + 1 %></td>
+            <td><%= item.name %></td>
+            <td><%= item.article_num %></td>
+            <td>
+                <% if (order.editable) { %>
+                    <input class="form-control form-control-sm" type="number" min="1" id="quantity-<%= item.order_item_id %>" value="<%= item.quantity %>">
+                <% } else { %>
+                    <%= item.quantity %>
+                <% } %>
+            </td>
+            <td><%= item.sale_price %></td>
+            <td><%= item.item_total %></td>
+            <td class="text-nowrap">
+                <% if (order.editable) { %>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" data-order="<%= order.customer_order_id %>" data-id="<%= item.order_item_id %>" onclick="updateItem(this)">Змінити кількість</button>
+                    <button type="button" class="btn btn-sm btn-outline-danger" data-order="<%= order.customer_order_id %>" data-id="<%= item.order_item_id %>" onclick="deleteItem(this)">Видалити</button>
+                <% } %>
+            </td>
+        </tr>
+    <% }) %>
+    </tbody>
+</table>
+<table class="table table-sm w-auto">
+    <tr><td>Сума позицій</td><td class="text-end"><%= order.items_total %> грн</td></tr>
+    <tr><td>Знижка (<%= order.discount_percent %> %)</td><td class="text-end"><%= order.discount_sum %> грн</td></tr>
+    <tr><td>Доставка</td><td class="text-end"><%= order.delivery_total %> грн</td></tr>
+    <tr class="fw-bold"><td>До сплати</td><td class="text-end"><%= order.total_to_pay %> грн</td></tr>
+</table>
+<% if (order.editable) { %>
+<h5 class="mt-4">Додати гру до замовлення</h5>
+<form action="/orders/<%= order.customer_order_id %>/items" method="post" class="row g-2 col-md-8 mb-3">
+    <div class="col-md-8">
+        <select class="form-select" name="game_id" required>
+            <% games.forEach(function (game) { %>
+                <option value="<%= game.game_id %>"><%= game.name %> (<%= game.article_num %>, <%= game.price %> грн)</option>
+            <% }) %>
+        </select>
+    </div>
+    <div class="col-md-2">
+        <input class="form-control" type="number" name="quantity" min="1" value="1" required>
+    </div>
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-success">Додати</button>
+    </div>
+</form>
+<% } %>
+<a href="/orders/<%= order.customer_order_id %>/receipt" target="_blank" class="btn btn-outline-dark">Чек (PDF)</a>
+<a href="/orders" class="btn btn-secondary">До списку замовлень</a>
+<script src="/js/orderItems.js"></script>
+<%- include('../partials/foot') %>
